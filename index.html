@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中川心之介 Shinnosuke Nakagawa</title>
-<meta name="claude:search" content="A personal portfolio website for a high-school entrepreneur and researcher working on fair trade. It opens with an animated 3D globe of dots with glowing trade routes, then has a Japanese and English switch, and scrolls smoothly through a manifesto, profile, a venture case study, research programs, an award timeline, a photo strip and contact. Dark and white bands with a vermilion accent, built with Three.js and GSAP.">
+<meta name="claude:search" content="A personal portfolio website for a young entrepreneur and researcher working on fair trade. It opens with the person's name beside a large portrait over an animated 3D globe of dots with glowing trade routes, followed by achievement cards, then has a Japanese and English switch, and scrolls smoothly through a manifesto, profile, a venture case study, research programs, an award timeline, a photo strip and contact. Dark and white bands with a vermilion accent, built with Three.js and GSAP.">
 <meta name="google-site-verification" content="BwjjbVdK7ybKRQ0iK-c6sBSdI7ppY0nu0F61mEMUXGc" />
 <meta name="description" content="中川心之介（Shinnosuke Nakagawa）の公式サイト。慶應義塾大学 総合政策学部。フェアトレード事業 Fair Link 代表。JICAエッセイコンテスト最優秀賞・外務大臣賞、高校生ビジネスプラン・グランプリ全国優秀賞ほか。">
 <link rel="canonical" href="https://shin4869-yy.github.io/">
@@ -17,172 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a confident founder-researcher's personal site, calm but fast
-   IDEA a trade-route atlas: producers in Vietnam and Indonesia linked to offices in Tokyo and labs abroad
-   PICTURE a live Three.js dot globe with vermilion routes pulsing between the places in his story
-   COLOUR night ground #0b0e0d, white paper bands, vermilion #ff4b2b routes and marks, leaf #2fa36b for growth
-   TYPE Inter Tight 800 display + Zen Kaku Gothic New text
-   LAYOUT laptop: full-bleed globe, name bottom-left, figures bottom-right; phone: name over globe, figures in a 2x2 */
-:root{color-scheme:dark;--night:#0b0e0d;--night2:#121716;--paper:#ffffff;--ink:#0b0e0d;--mute:#6b7370;--line:rgba(255,255,255,.12);--red:#ff4b2b;--leaf:#2fa36b;--w:1240px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--night);color:#eef1ef;font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 max(5vw,16px)}
-.en{font-family:"Inter Tight",system-ui,sans-serif;letter-spacing:-.03em}
-h1,h2,h3{margin:0;font-weight:800;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(34px,5.4vw,72px)}
-h3{font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:700}
-p{margin:0 0 1em}
-/* loader */
-#ld{position:fixed;inset:0;z-index:90;background:var(--night);display:grid;place-items:end start;padding:max(5vw,16px)}
-#ld b{font:800 clamp(64px,14vw,200px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em}
-#ld i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red)}
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,16px);mix-blend-mode:difference;color:#fff}
-nav .mk{font:800 20px "Inter Tight",sans-serif;text-decoration:none;letter-spacing:-.04em}
-nav ul{display:flex;gap:clamp(12px,2.2vw,32px);list-style:none;margin:0;padding:0;font:500 14px "Inter Tight",sans-serif}
-nav ul a{text-decoration:none;position:relative;padding:12px 0}
-nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
-@media(max-width:760px){nav ul li:nth-child(n+3){display:none}}
-/* cursor */
-#cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;z-index:99;pointer-events:none;mix-blend-mode:difference;transition:width .35s,height .35s,margin .35s}
-#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
-@media(hover:none){#cur{display:none}}
-/* hero */
-#hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%}
-.hero-in{position:absolute;inset:auto 0 0 0;padding:0 max(5vw,16px) clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;pointer-events:none}
-.hero-in a{pointer-events:auto}
-.role{font:500 15px "Inter Tight","Zen Kaku Gothic New",sans-serif;color:#b9c2be;margin-bottom:18px}
-.role em{font-style:normal;color:var(--red)}
-.name{font:800 clamp(52px,10.5vw,168px)/.9 "Inter Tight",sans-serif;letter-spacing:-.055em}
-.name .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.name .ln span{display:inline-block}
-.jp{font:700 clamp(18px,2vw,24px)/1.5 "Zen Kaku Gothic New",sans-serif;margin-top:14px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.figs div{padding:14px 0 4px;border-bottom:1px solid var(--line)}
-.figs div:nth-child(odd){padding-right:16px}
-.figs b{display:block;font:700 clamp(26px,3vw,40px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
-.figs span{font-size:13px;color:#a9b3ae;line-height:1.5;display:block;margin-top:6px}
-.scr{position:absolute;right:max(5vw,16px);top:50%;writing-mode:vertical-rl;font:500 12px "Inter Tight",sans-serif;color:#8c9692;letter-spacing:.02em}
-.scr::after{content:"";display:inline-block;width:1px;height:60px;background:linear-gradient(var(--red),transparent);margin-top:12px;animation:dr 2.2s infinite}
-@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr)}.scr{display:none}}
-/* manifesto */
-#mani{padding:clamp(96px,16vw,220px) 0}
-#mani p{font:700 clamp(30px,5.2vw,74px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0}
-#mani .w{display:inline-block;opacity:.16}
-#mani .jp2{font:500 clamp(16px,1.6vw,20px)/1.9 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;color:#a9b3ae;max-width:40em;margin-top:40px}
-/* paper bands */
-.paper{background:var(--paper);color:var(--ink)}
-.paper .mute{color:var(--mute)}
-.sec{padding:clamp(80px,11vw,160px) 0}
-.lab{font:600 14px "Inter Tight",sans-serif;color:var(--red);margin-bottom:22px;display:flex;gap:10px;align-items:center}
-.lab::before{content:"";width:28px;height:1px;background:currentColor}
-/* about */
-.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.ph{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:#ddd}
-.ph img{width:100%;height:118%;object-fit:cover;object-position:50% 20%}
-.ab h2{margin-bottom:36px}
-.ab .lead{font-size:clamp(17px,1.5vw,19px);line-height:2}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;border-top:1px solid #e3e6e4}
-.facts div{padding:18px 16px 18px 0;border-bottom:1px solid #e3e6e4}
-.facts dt{font-size:13px;color:var(--mute)}
-.facts dd{margin:4px 0 0;font-weight:700;line-height:1.5}
-.book{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin-top:40px;padding:18px;background:#f4f5f4;border-radius:4px}
-.book img{aspect-ratio:3/4;object-fit:cover;border-radius:2px}
-@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ph{aspect-ratio:4/4.4}}
-/* venture */
-#fl{background:var(--night);position:relative;overflow:hidden}
-.fl-head{padding:clamp(80px,11vw,160px) 0 48px}
-.fl-head h2 span{color:var(--red)}
-.fl-head p{max-width:40em;color:#b9c2be;margin-top:28px;font-size:17px}
-.track{display:flex;gap:clamp(16px,2vw,28px);padding:0 max(5vw,16px) clamp(80px,10vw,140px);width:max-content}
-.card{width:min(78vw,520px);flex:none;background:var(--night2);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card .im{aspect-ratio:16/10;overflow:hidden}
-.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-.card:hover .im img{transform:scale(1.06)}
-.card .tx{padding:24px 26px 28px}
-.card .n{font:700 14px "Inter Tight",sans-serif;color:var(--red);margin-bottom:10px}
-.card h3{margin-bottom:12px}
-.card p{color:#b9c2be;font-size:15px;margin:0}
-@media(max-width:860px){.track{flex-direction:column;width:auto}.card{width:100%}}
-/* research */
-.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:56px}
-.rc{border-top:2px solid var(--ink);padding-top:20px}
-.rc .im{aspect-ratio:4/3;overflow:hidden;border-radius:4px;margin-bottom:20px;background:#eee}
-.rc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-.rc:hover .im img{transform:scale(1.05)}
-.rc .meta{font:600 13px "Inter Tight",sans-serif;color:var(--leaf);margin-bottom:6px}
-.rc h3{margin-bottom:10px}
-.rc p{font-size:15px;color:#3d4542}
-.quote{margin-top:clamp(64px,8vw,110px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end}
-.quote blockquote{margin:0;font:700 clamp(28px,3.8vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.035em}
-.quote cite{display:block;font:500 14px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-top:16px;font-style:normal;letter-spacing:0}
-@media(max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}.quote{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:861px) and (max-width:1080px){.rs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* awards */
-#aw{background:var(--night)}
-.tl{margin-top:56px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.1fr) 120px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative}
-.row::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:0}
-.row:hover::before{transform:scaleY(1)}
-.row>*{position:relative;z-index:1}
-.row .y{font:600 15px "Inter Tight",sans-serif;color:#8c9692;white-space:nowrap}
-.row:hover .y,.row:hover .d{color:#fff}
-.row .t{font-weight:700;font-size:clamp(17px,1.6vw,21px);line-height:1.45}
-.row .d{color:#a9b3ae;font-size:15px;line-height:1.6}
-.row .th{aspect-ratio:4/3;border-radius:3px;overflow:hidden}
-.row .th img{width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) 96px;gap:6px 16px}.row .y{grid-column:1}.row .t{grid-column:1}.row .d{grid-column:1}.row .th{grid-column:2;grid-row:1/4}}
-/* gallery */
-#gal{background:var(--night);padding:0 0 clamp(80px,10vw,140px);overflow:hidden}
-.strip{display:flex;gap:16px;width:max-content;will-change:transform}
-.strip figure{margin:0;height:clamp(200px,28vw,360px);flex:none;border-radius:4px;overflow:hidden}
-.strip img{height:100%;width:auto;filter:grayscale(1) contrast(1.05);transition:filter .6s}
-.strip figure:hover img{filter:none}
-.media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
-.media div{border-top:1px solid #e3e6e4;padding-top:16px}
-.media b{display:block;font-size:17px;margin-bottom:6px}
-.media span{font-size:15px;color:var(--mute)}
-@media(max-width:860px){.media{grid-template-columns:minmax(0,1fr)}}
-/* contact */
-#ct{background:var(--red);color:#0b0e0d;padding:clamp(96px,14vw,200px) 0 40px}
-#ct h2{font-size:clamp(46px,9vw,140px);letter-spacing:-.055em;line-height:.92}
-#ct p{max-width:36em;font-size:17px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:18px 28px;min-height:56px;border-radius:999px;background:#0b0e0d;color:#fff;font:600 16px "Inter Tight","Zen Kaku Gothic New",sans-serif;text-decoration:none;will-change:transform}
-.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(80px,10vw,140px);padding-top:20px;border-top:1px solid rgba(11,14,13,.25);font:500 14px "Inter Tight",sans-serif}
-@media(prefers-reduced-motion:reduce){.scr::after{animation:none}#mani .w{opacity:1}}
-</style>
-<style>
-:root[data-lang=en] [data-l=ja],:root[data-lang=ja] [data-l=en]{display:none!important}
-#lg{pointer-events:auto;background:none;border:0;color:inherit;font:600 14px "Inter Tight",sans-serif;cursor:pointer;min-height:44px;padding:0 0 0 clamp(12px,2.2vw,32px);display:flex;gap:6px;align-items:center}
-#lg span{opacity:.45;transition:opacity .4s}
-:root[data-lang=ja] #lg .j,:root[data-lang=en] #lg .e{opacity:1}
-#lg:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.navr{display:flex;align-items:center}
-.figs small{font-size:.5em;opacity:.6;margin:0 .1em}
-.figs b{white-space:nowrap}
-.rs{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rc .paper-t{font-style:italic}
-.lnk{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font:600 14px "Inter Tight","Zen Kaku Gothic New",sans-serif;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
-.rc .lnk{color:var(--ink)}
-.row .rk{display:inline-block;margin-top:6px;font:700 14px "Inter Tight",sans-serif;color:var(--red);white-space:nowrap}
-.row:hover .rk{color:#fff}
-.row .th:empty{background:linear-gradient(135deg,#1b2220,#0f1312)}
-.media a{text-decoration:none;display:block}
-.media a:hover b{text-decoration:underline}
-.media .src{font:600 13px "Inter Tight",sans-serif;color:var(--red);display:block;margin-bottom:4px}
-.grp{margin-top:72px}
-.grp h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <div id="ld" aria-hidden="true"><b class="en" id="ldn">0</b><i id="ldb"></i></div>
@@ -190,7 +25,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 <nav aria-label="Main">
   <a class="mk" href="#hero">SN.</a>
   <div class="navr">
-    <ul><li><a href="#about">About</a></li><li><a href="#fl">Venture</a></li><li><a href="#rs">Research</a></li><li><a href="#aw">Awards</a></li><li><a href="#md">Media</a></li></ul>
+    <ul><li><a href="#hl">Highlights</a></li><li><a href="background.html">Background</a></li><li><a href="#rs">Research</a></li><li><a href="#aw">Awards</a></li></ul>
     <button id="lg" type="button" aria-label="言語を切り替え / Switch language"><span class="j">JA</span>/<span class="e">EN</span></button>
   </div>
 </nav>
@@ -203,55 +38,16 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
       <h1 class="name"><span class="ln"><span>Shinnosuke</span></span><span class="ln"><span>Nakagawa</span></span></h1>
       <div class="jp"><span data-l="ja">中川 心之介 ── 慶應義塾大学 総合政策学部。フェアトレードが「当たり前」の社会を、ビジネスでつくる。</span><span data-l="en">Keio University, Faculty of Policy Management. Building a society where fair trade is the norm, through business.</span></div>
     </div>
-    <div class="figs">
-      <div><b class="en"><span data-l="ja">1<small>位/</small><span class="cnt" data-to="19676">19,676</span><small>人中</small></span><span data-l="en">1<small>st/</small><span class="cnt" data-to="19676">19,676</span></span></b><span data-l="ja">JICA エッセイコンテスト<br>最優秀賞・外務大臣賞</span><span data-l="en">JICA Essay Contest<br>Grand Prize, Foreign Minister’s Award</span></div>
-      <div><b class="en"><span data-l="ja">6<small>位/</small><span class="cnt" data-to="12787">12,787</span><small>人中</small></span><span data-l="en">6<small>th/</small><span class="cnt" data-to="12787">12,787</span></span></b><span data-l="ja">高校生ビジネスプラン・<br>グランプリ 全国優秀賞</span><span data-l="en">High School Business Plan<br>Grand Prix, national finalist</span></div>
-      <div><b class="en"><span data-l="ja">1<small>位/</small><span class="cnt" data-to="2739">2,739</span><small>人中</small></span><span data-l="en">1<small>st/</small><span class="cnt" data-to="2739">2,739</span></span></b><span data-l="ja">「金融と経済を考える」小論文<br>特選・J-FLEC理事長賞</span><span data-l="en">National finance &amp; economics<br>essay contest, top prize</span></div>
-      <div><b class="en"><span data-l="ja">2位</span><span data-l="en">2nd</span></b><span data-l="ja">Econ Scholar Olympiad<br>第2位</span><span data-l="en">Econ Scholar Olympiad<br>2nd place</span></div>
-    </div>
+    <figure class="hero-ph"><img src="img/portrait-hero.jpg" alt="Portrait of Shinnosuke Nakagawa"><figcaption>Keio University · Fair Link</figcaption></figure>
   </div>
   <div class="scr">Scroll</div>
 </header>
 
-<section id="mani">
+<section id="hl">
   <div class="wrap">
-    <p class="en split">“A society where Fairtrade is the norm.” Business is my tool, research is my compass, and the world is my classroom.</p>
-    <p class="jp2"><span data-l="ja">ベトナムで、少数民族クホ族の少年と出会った。良いものをつくっても、公正な対価を受け取れない現実がそこにあった。寄付でも一時の善意でもなく、続く仕組みで変えたい。起業と研究の両輪で、その仕組みを設計している。</span><span data-l="en">In Vietnam I met a boy from the K’Ho ethnic minority, and saw how producers of good things still go without a fair price. I want to change that with a system that lasts, not with charity or a passing gesture. I design that system through both entrepreneurship and research.</span></p>
-  </div>
-</section>
-
-<section id="about" class="paper sec">
-  <div class="wrap ab">
-    <div class="ph rv"><img data-par src="img/portrait.jpg" alt="Portrait of Shinnosuke Nakagawa"></div>
-    <div>
-      <div class="lab en">About</div>
-      <h2 class="rv"><span data-l="ja">現場で見て、<br>考えて、つくる。</span><span data-l="en">See it in the field.<br>Think. Build.</span></h2>
-      <div class="lead rv" data-l="ja"><p>小学5年生から中学2年生（2018.8–2022.3）まで、父の転勤でベトナム・ホーチミンへ。International School of Ho Chi Minh City で国際バカロレア（PYP/MYP）を受け、英語・スペイン語・ベトナム語を学ぶ。少数民族の少年との出会いと、学校のバザーでフェアトレードのコーヒーを売った経験がフェアトレードへの関心の原点に。11歳で自分のブランドを立ち上げ、ベトナムのファッションブランドとのコラボ商品をバザーで販売したことから起業に興味を持つ。</p><p>帰国後、中学3年で東京学芸大学附属国際中等教育学校（TGUISS）に編入。MYP のパーソナルプロジェクトとしてベトナムでの経験を一冊の本にまとめた。2025年5月、BS東京「THE名門校」の生徒密着ドキュメンタリーで起業に向けた活動が紹介される。現在、慶應義塾大学 総合政策学部に在籍。</p></div>
-      <div class="lead rv" data-l="en"><p>From 2018 to 2022 I lived in Ho Chi Minh City, studying the IB PYP and MYP at the International School of Ho Chi Minh City and learning English, Spanish and Vietnamese. Meeting a minority boy, and selling fair-trade coffee at a school bazaar, sparked my interest in fair trade. At 11 I launched my own brand and sold a collaboration with a Vietnamese fashion label, which drew me to entrepreneurship.</p><p>Back in Japan I joined Tokyo Gakugei University International Secondary School (TGUISS) and turned my years in Vietnam into a book for my MYP Personal Project. In May 2025, BS TV Tokyo’s documentary “THE Meimonkō” followed my startup work. I now study at Keio University’s Faculty of Policy Management.</p></div>
-      <dl class="facts rv">
-        <div><dt><span data-l="ja">所属</span><span data-l="en">University</span></dt><dd><span data-l="ja">慶應義塾大学 総合政策学部</span><span data-l="en">Keio University, Policy Management</span></dd></div>
-        <div><dt><span data-l="ja">出身校</span><span data-l="en">Secondary school</span></dt><dd><span data-l="ja">東京学芸大学附属国際中等教育学校</span><span data-l="en">TGUISS, Tokyo</span></dd></div>
-        <div><dt><span data-l="ja">事業</span><span data-l="en">Venture</span></dt><dd><span data-l="ja">Fair Link 代表</span><span data-l="en">Founder, Fair Link</span></dd></div>
-        <div><dt><span data-l="ja">関心領域</span><span data-l="en">Focus</span></dt><dd><span data-l="ja">フェアトレード / 国際開発 / AI</span><span data-l="en">Fair trade / Development / AI</span></dd></div>
-      </dl>
-      <div class="book rv"><img src="img/p4.jpg" alt="Cover of the book Saigon from Japan"><div><b data-l="ja">著書『Saigon from Japan ── 13歳の目に映ったベトナムとは』</b><b data-l="en">Book: “Saigon from Japan: Vietnam Through the Eyes of a 13-Year-Old”</b><br><span class="mute" data-l="ja">ベトナムでの生活と社会問題を、13歳の視点で綴った一冊。</span><span class="mute" data-l="en">Daily life and social issues in Vietnam, written from a 13-year-old’s point of view.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="fl">
-  <div class="wrap fl-head">
-    <div class="lab en">Venture</div>
-    <h2 class="rv">Fair Link<span>.</span><br><span data-l="ja" style="color:inherit">フェアトレードを、オフィスの日常に。</span><span data-l="en" style="color:inherit">Fair trade, every day at the office.</span></h2>
-    <p class="rv"><span data-l="ja">企業に「フィランソロピー代」を負担してもらい、オフィス内に低価格のフェアトレードスナックの量り売り自販機を置く B2B2C のビジネスモデル。社員は手に取りやすい価格で、生産者は公正な対価を。職場からフェアトレードを日本に浸透させます。</span><span data-l="en">A B2B2C model: companies cover a “philanthropic fee”, and offices get a bulk vending machine of fair-trade snacks at low prices. Employees get an easy choice, producers get a fair price, and fair trade spreads across Japan from the workplace.</span></p>
-  </div>
-  <div class="track" id="track">
-    <article class="card"><div class="im"><img src="img/p20.jpg" alt="Pitch slide: meeting ethnic minorities suffering from unfair trade"></div><div class="tx"><div class="n en">01 Origin</div><h3><span data-l="ja">クホ族の少年との出会い</span><span data-l="en">Meeting a K’Ho boy</span></h3><p><span data-l="ja">ベトナムで出会った少数民族の生産者たち。良い品をつくっても、不平等な取引に苦しむ構造があった。</span><span data-l="en">Minority producers in Vietnam make great products yet remain trapped in unequal trade.</span></p></div></article>
-    <article class="card"><div class="im"><img src="img/p7.jpg" alt="Market research on fair-trade products"></div><div class="tx"><div class="n en">02 Research</div><h3><span data-l="ja">「買われない理由」を探る</span><span data-l="en">Why people don’t buy</span></h3><p><span data-l="ja">既存の B2C フェアトレードの問題点を分析。価格の高さと、日常での接点の少なさがボトルネックだった。</span><span data-l="en">Analysing existing B2C fair-trade services showed two bottlenecks: high prices and too few everyday touchpoints.</span></p></div></article>
-    <article class="card"><div class="im"><img src="img/p8.jpg" alt="Fair-trade vending machine in an office"></div><div class="tx"><div class="n en">03 Model</div><h3>Philanthropic Fee</h3><p><span data-l="ja">企業が社会貢献として価格差を負担。社員の毎日のおやつが、そのまま生産者支援になる新しい付加価値。</span><span data-l="en">Companies absorb the price gap as social contribution, so an employee’s daily snack becomes direct support for producers.</span></p></div></article>
-    <article class="card"><div class="im"><img src="img/p47.jpg" alt="Writing code on a laptop"></div><div class="tx"><div class="n en">04 Tech</div><h3><span data-l="ja">コーヒー豆の公正価格を AI で推定</span><span data-l="en">AI for a fair coffee price</span></h3><p><span data-l="ja">画像認識でコーヒー豆の品質を数値化し、国際指標であるアラビカ種の C プライスと結びつけて公正な価格を推定する機械学習システムを開発。</span><span data-l="en">Developed an ML system that quantifies coffee-bean quality via image recognition and links it to the global Arabica C-price benchmark to estimate a fair price.</span></p></div></article>
-    <article class="card"><div class="im"><img src="img/p2.jpg" alt="LANG BIANG coffee from Da Lat at a bazaar"></div><div class="tx"><div class="n en">05 Product</div><h3><span data-l="ja">ベトナム産コーヒーを売る</span><span data-l="en">Selling Vietnamese coffee</span></h3><p><span data-l="ja">12歳でインターナショナルスクールのバザーに出店し、実演販売。売る現場から学んだことが事業の土台に。</span><span data-l="en">At 12 I ran a stall with live demos at my school bazaar. Learning to sell became the base of the business.</span></p></div></article>
-    <article class="card"><div class="im"><img src="img/p43.jpg" alt="Presenting under a slide reading A society where Fairtrade is the norm"></div><div class="tx"><div class="n en">06 Vision</div><h3>Fairtrade is the norm.</h3><p><span data-l="ja">フェアトレードを「選ぶもの」から「当たり前のもの」へ。大企業から社会全体に広げていく。</span><span data-l="en">From something you choose to something that is simply normal, starting with large companies and reaching all of society.</span></p></div></article>
+    <div class="lab en">Highlights</div>
+    <h2 class="rv"><span data-l="ja">主な実績</span><span data-l="en">Key achievements</span></h2>
+    <div class="hl"><article class="hc big rv"><div class="im"><img src="img/p9.jpg" alt="" loading="lazy"></div><div class="tx"><div class="yr en">2025.01</div><div class="rk en"><span data-l="ja">1位<small>/19,676人中</small></span><span data-l="en">1st<small>/19,676</small></span></div><h3><span data-l="ja">JICA 国際協力中学生・高校生エッセイコンテスト2024 最優秀賞・外務大臣賞</span><span data-l="en">JICA International Cooperation Essay Contest 2024: Grand Prize and Foreign Minister’s Award</span></h3><p><span data-l="ja">クホ族の少年との出会い、Fair Link の活動、フェアトレードの未来への想いを綴ったエッセイで、19,676人の頂点に。受賞者としてインドネシアへ派遣された。</span><span data-l="en">An essay on meeting a K’Ho boy, building Fair Link and the future of fair trade took first place out of 19,676 entrants, and earned a study tour to Indonesia.</span></p></div></article><article class="hc rv"><div class="im"><img src="img/p19.jpg" alt="" loading="lazy"></div><div class="tx"><div class="yr en">2025.01</div><div class="rk en"><span data-l="ja">6位<small>/12,787人中</small></span><span data-l="en">6th<small>/12,787</small></span></div><h3><span data-l="ja">高校生ビジネスプラン・グランプリ 全国ファイナリスト・優秀賞</span><span data-l="en">High School Business Plan Grand Prix: national finalist, Excellence Award</span></h3><p><span data-l="ja">日本最大の高校生ビジネスピッチコンテスト。</span><span data-l="en">Japan’s largest high-school pitch contest.</span></p></div></article><article class="hc rv"><div class="im"><img src="img/p22.jpg" alt="" loading="lazy"></div><div class="tx"><div class="yr en">2025.01</div><div class="rk en"><span data-l="ja">東京都知事賞</span><span data-l="en">Governor’s Award</span></div><h3><span data-l="ja">高校生ビジネスプラン・グランプリ in TOKYO 最優秀賞</span><span data-l="en">Business Plan Grand Prix in TOKYO: top prize</span></h3><p><span data-l="ja">小池都知事を表敬訪問。</span><span data-l="en">Courtesy visit to Governor Koike.</span></p></div></article><article class="hc rv"><div class="im"><img src="img/p26.jpg" alt="" loading="lazy"></div><div class="tx"><div class="yr en">2025.02</div><div class="rk en"><span data-l="ja">1位<small>/2,739人中</small></span><span data-l="en">1st<small>/2,739</small></span></div><h3><span data-l="ja">「金融と経済を考える」高校生小論文コンクール 特選・J-FLEC理事長賞</span><span data-l="en">National finance and economics essay contest: J-FLEC Chair’s Award</span></h3><p><span data-l="ja">日米スタートアップ環境の比較論文。</span><span data-l="en">On startup ecosystems in Japan and the US.</span></p></div></article><article class="hc rv"><div class="im"><img src="img/p42.jpg" alt="" loading="lazy"></div><div class="tx"><div class="yr en">2025.03</div><div class="rk en"><span data-l="ja">全国銀賞</span><span data-l="en">Silver</span></div><h3><span data-l="ja">第7回 Change Maker Awards 個人部門</span><span data-l="en">7th Change Maker Awards, individual division</span></h3><p><span data-l="ja">関東ブロック金賞から全国大会へ。英語でプレゼン。</span><span data-l="en">Kanto Gold, then national Silver, pitching in English.</span></p></div></article><article class="hc rv"><div class="im"><img src="img/econ.jpg" alt="" loading="lazy"></div><div class="tx"><div class="yr en">2025</div><div class="rk en"><span data-l="ja">2位</span><span data-l="en">2nd</span></div><h3><span data-l="ja">Econ Scholar Olympiad 2025</span><span data-l="en">Econ Scholar Olympiad 2025</span></h3><p><span data-l="ja">経済学の知識と思考力を競う大会。</span><span data-l="en">An economics competition testing knowledge and reasoning.</span></p></div></article></div>
   </div>
 </section>
 
@@ -260,9 +56,14 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
     <div class="lab en">Research &amp; Learning</div>
     <h2 class="rv"><span data-l="ja">問いを、世界の<br>現場で確かめる。</span><span data-l="en">Testing questions<br>in the real world.</span></h2>
     <div class="rs" id="rsg"></div>
-    <div class="quote">
-      <blockquote class="en rv">“This program made innovative thinking and design thinking my norm.”<cite><span data-l="ja">Stanford e-Entrepreneurship Japan（2024年秋）参加者として SPICE に掲載されたコメント</span><span data-l="en">Featured on Stanford SPICE as a Fall 2024 e-Entrepreneurship Japan participant</span></cite></blockquote>
-      <div class="ph rv" style="aspect-ratio:4/3"><img data-par src="img/p16.jpg" alt="Online session with a Stanford instructor"></div>
+    <div class="ml rv">
+      <div>
+        <div class="meta en">Research · Coffee ML system</div>
+        <h3 class="mlt"><span data-l="ja">研究分野：<br>市場経済学 × 画像認識 × 深層学習</span><span data-l="en">Research field:<br>Market Economics × Image Recognition × Deep Learning</span></h3>
+        <p class="mls"><span data-l="ja">コーヒー豆の品質から、公正な価格を算出する</span><span data-l="en">Pricing coffee fairly, from the bean up</span></p>
+        <p><span data-l="ja">YOLO という画像や映像の中から物体の位置と種類をリアルタイムで高速に検出する深層学習モデル・アルゴリズムと、生産地域、時期などの生産情報という2つの軸をもとに、コーヒー豆の品質を数値化し、国際指標であるアラビカ種の C プライスと結びつけて公正な価格を推定する機械学習システムを開発しました。</span><span data-l="en">I developed an ML system that quantifies coffee-bean quality on two axes: YOLO, a deep-learning model that detects the position and type of objects in images and video in real time, and production data such as growing region and harvest season. It then links that quality to the global Arabica C-price benchmark to estimate a fair price.</span></p>
+      </div>
+      <figure class="mlimg"><img src="img/coffee-ml.jpg" alt="Dashboard of the coffee-bean ML system: graded samples, prices per pound and the Coffee C price"></figure>
     </div>
   </div>
 </section>
@@ -270,7 +71,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 <section id="aw" class="sec">
   <div class="wrap">
     <div class="lab en">Awards &amp; Stage</div>
-    <h2 class="rv"><span data-l="ja">挑戦の記録</span><span data-l="en">Track record</span></h2>
+    <h2 class="rv"><span data-l="ja">受賞・登壇の全記録</span><span data-l="en">All awards &amp; stages</span></h2>
     <div class="tl" id="tl"></div>
   </div>
 </section>
@@ -288,6 +89,18 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
       <div class="lab en">Media</div>
       <h3 class="rv"><span data-l="ja">掲載・放送</span><span data-l="en">Press &amp; broadcast</span></h3>
       <div class="media" id="press"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bgt" class="paper sec">
+  <div class="wrap teaser">
+    <div class="ph rv"><img data-par src="img/p1.jpg" alt="Holding the book Saigon from Japan"></div>
+    <div>
+      <div class="lab en">Background</div>
+      <h2 class="rv"><span data-l="ja">原点は、<br>ベトナムにある。</span><span data-l="en">It started<br>in Vietnam.</span></h2>
+      <p class="rv"><span data-l="ja">ホーチミンで過ごした4年間、クホ族の少年との出会い、11歳での最初のブランド。Fair Link に至るまでの歩みと、プロフィールはこちら。</span><span data-l="en">Four years in Ho Chi Minh City, meeting a K’Ho boy, a first brand at 11. The story behind Fair Link, and my profile.</span></p>
+      <a class="btn lt mag rv" href="background.html"><span data-l="ja">Background を読む →</span><span data-l="en">Read the background →</span></a>
     </div>
   </div>
 </section>
@@ -335,12 +148,12 @@ document.getElementById('rsg').innerHTML=RS.map(r=>`<article class="rc rv"><div 
 
 /* awards: [date, ja, en, rank ja, rank en, desc ja, desc en, img] */
 const AW=[
- ["2025.12","Econ Scholar Olympiad 第2位","Econ Scholar Olympiad, 2nd place","2位","2nd","経済学の知識と思考力を競う大会。","An economics competition testing knowledge and reasoning.",""],
  ["2025.01","JICA 国際協力中学生・高校生エッセイコンテスト2024 最優秀賞・外務大臣賞","JICA International Cooperation Essay Contest 2024, Grand Prize and Foreign Minister’s Award","1位/19,676人中","1st/19,676","「新たな付加価値から切り開くフェアトレードの未来」。クホ族の少年との出会いと Fair Link の活動を綴った。","“Opening the future of fair trade with new added value”, on meeting a K’Ho boy and building Fair Link.","p9"],
  ["2025.01","第12回 高校生ビジネスプラン・グランプリ 全国ファイナリスト・優秀賞","12th High School Business Plan Grand Prix, national finalist and Excellence Award","6位/12,787人中","6th/12,787","日本政策金融公庫主催、日本最大の高校生ビジネスピッチコンテスト。最終審査会（東京大学）で Fair Link をプレゼン。","Japan’s largest high-school pitch contest, run by Japan Finance Corporation. Pitched Fair Link at the final round at the University of Tokyo.","p19"],
  ["2025.01","高校生ビジネスプラン・グランプリ in TOKYO 最優秀賞「東京都知事賞」","Business Plan Grand Prix in TOKYO, Governor of Tokyo Award","最優秀賞","Top prize","受賞者として小池都知事を表敬訪問。TOKYO MX で報道された。","Paid a courtesy visit to Governor Koike as a winner, covered by TOKYO MX.","p22"],
  ["2025.02","第22回「金融と経済を考える」高校生小論文コンクール 特選・J-FLEC理事長賞","22nd National High School Essay Contest on Finance and Economics, J-FLEC Chair’s Award","1位/2,739人中","1st/2,739","金融経済教育推進機構主催。「リスクヘッジからリスクテイクする時代へ」。","Run by J-FLEC. Essay: “From risk-hedging to risk-taking.”","p26"],
  ["2025.03","第7回 Change Maker Awards 個人部門 全国銀賞","7th Change Maker Awards, individual division, national Silver","関東ブロック金賞","Kanto block Gold","慶應大学名誉教授ら審査員7人の前で、既存の B2C フェアトレードの問題点と Fair Link による解決を英語でプレゼン。","Presented in English to seven judges, including professors, how Fair Link fixes the flaws of B2C fair trade.","p42"],
+ ["2025","Econ Scholar Olympiad 2025 第2位","Econ Scholar Olympiad 2025, 2nd place","2位","2nd","経済学の知識と思考力を競う大会。","An economics competition testing knowledge and reasoning.","econ"],
  ["2025.02","武蔵大学 第5回ビジネスプランコンテスト ゲストプレゼンター","Musashi University 5th Business Plan Contest, guest presenter","招待登壇","Invited","職場からフェアトレードを広げる B2B2C の量り売り自販機プランを発表。","Presented the B2B2C bulk vending plan for spreading fair trade from the workplace.","p50"],
  ["2025","東京都「起業スタートダッシュ」第3期 修了","Tokyo Metropolitan “Startup Dash” program, cohort 3","受講生代表","Cohort representative","約7か月の起業家養成講座。修了式で受講生代表として成果報告プレゼンを行った。","A seven-month startup program. Gave the final presentation as the cohort’s representative.","p38"],
  ["","全国高校生ボランティアアワード 全国大会出場","National High School Volunteer Award, national round","プロジェクト代表","Project lead","TGUISS ボランティア部のグループ活動を、予選を経て全国大会で発表。","Presented the TGUISS volunteer club’s project at the national round.","p52"]
@@ -426,7 +239,7 @@ if(window.THREE){
   const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(dp,3));
   const dust=new T.Points(dg,new T.PointsMaterial({size:.012,color:0x6f7a75,transparent:true,opacity:.6}));scene.add(dust);
   const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-    const mob=w<860;globe.position.set(mob?0:1.25,mob?.75:.15,0);globe.scale.setScalar(mob?.82:1);};
+    const mob=w<860;globe.position.set(mob?0:1.05,mob?.9:.05,-.6);globe.scale.setScalar(mob?.8:1.32);};
   const ro=new ResizeObserver(fit);ro.observe(cv);fit();
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
   const io=new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;});io.observe(cv);
@@ -456,28 +269,22 @@ if(hasG){
    .to(ld,{yPercent:-100,duration:RM?.01:1,ease:'expo.inOut'})
    .from('.name .ln span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.1},'-=.45')
    .from('.role,.jp',{y:24,opacity:0,duration:1,ease:'power3.out',stagger:.08},'-=1')
-   .from('.figs div',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.07},'-=.9')
+   .fromTo('.hero-ph',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'expo.inOut'},'-=1.3')
+   .from('.hero-ph img',{scale:1.35,duration:1.8,ease:'expo.out'},'<')
    .from('nav',{y:-30,opacity:0,duration:.8,ease:'power3.out'},'-=.9')
    .add(()=>ld.remove());
   if(globe)intro.from(globe.scale,{x:.3,y:.3,z:.3,duration:2.2,ease:'expo.out'},1.6);
 
-  gsap.to('.hero-in',{yPercent:-30,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  if(!RM)gsap.to('.hero-ph img',{yPercent:8,scale:1.06,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-in',{yPercent:-18,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   if(globe)gsap.to(cam.position,{z:3.6,y:-.4,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
   const sp=document.querySelector('.split');
-  sp.innerHTML=sp.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
-  if(!RM)gsap.to('#mani .w',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 70%',end:'center 45%',scrub:true}});
+  if(sp)sp.innerHTML=sp.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+  if(sp&&!RM)gsap.to('#mani .w',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 70%',end:'center 45%',scrub:true}});
 
   if(!RM)gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
   if(!RM)gsap.utils.toArray('[data-par]').forEach(img=>gsap.fromTo(img,{yPercent:-9},{yPercent:0,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
-
-  const mm=gsap.matchMedia();
-  mm.add('(min-width:861px) and (prefers-reduced-motion:no-preference)',()=>{
-    const tr=document.getElementById('track');
-    const dist=()=>tr.scrollWidth-innerWidth;
-    const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#fl',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
-    tr.querySelectorAll('.card img').forEach(im=>gsap.fromTo(im,{xPercent:-8,scale:1.15},{xPercent:8,scale:1.15,ease:'none',scrollTrigger:{trigger:im.closest('.card'),containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
-  });
 
   if(!RM){
     const loop=gsap.to(strip,{xPercent:-50,duration:60,ease:'none',repeat:-1});
@@ -490,9 +297,11 @@ if(hasG){
   if(matchMedia('(hover:hover)').matches){
     const qx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),qy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
     addEventListener('pointermove',e=>{qx(e.clientX);qy(e.clientY);});
-    document.querySelectorAll('a,button,.card,.row,.rc,.strip figure').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'));});
+    document.querySelectorAll('a,button,.row,.rc,.strip figure').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'));});
     document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.6,ease:'power3.out'});});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'}));});
   }else cur.remove();
+  const hp=document.querySelector('.hero-ph');
+  if(hp&&!RM&&matchMedia('(hover:hover)').matches){gsap.set(hp,{transformPerspective:900});addEventListener('pointermove',e=>{gsap.to(hp,{rotationY:(e.clientX/innerWidth-.5)*6,rotationX:-(e.clientY/innerHeight-.5)*5,duration:1.2,ease:'power3.out'});});}
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
 }
