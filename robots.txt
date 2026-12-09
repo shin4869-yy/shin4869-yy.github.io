@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shin4869-yy.github.io/sitemap.xml
